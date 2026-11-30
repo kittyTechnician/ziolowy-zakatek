@@ -2,10 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { sql } from 'drizzle-orm';
 import { db } from '@/db';
+import { getHttpCatUrl } from '@/lib/http-cat';
 
 const createOrderSchema = z.object({
   klientId: z.number().int().positive(),
-  metodaDostawy: z.string().min(2).max(40),
+  metodaDostawy: z.enum(['KURIER', 'PACZKOMAT', 'ODBIOR_OSOBISTY']),
   items: z
     .array(
       z.object({
@@ -18,10 +19,16 @@ const createOrderSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const parsed = createOrderSchema.safeParse(await req.json());
+    const rawBody = await req.json();
+    const parsed = createOrderSchema.safeParse(rawBody);
+
     if (!parsed.success) {
       return NextResponse.json(
-        { error: 'Błędne dane zamówienia', details: parsed.error.flatten() },
+        {
+          error: 'Nieprawidłowe dane zamówienia',
+          details: parsed.error.flatten(),
+          catUrl: getHttpCatUrl(400),
+        },
         { status: 400 }
       );
     }
@@ -34,12 +41,32 @@ export async function POST(req: NextRequest) {
       sql`CALL sp_zloz_zamowienie(${klientId}, ${metodaDostawy}, ${produktIds}::int[], ${ilosci}::int[])`
     );
 
-    return NextResponse.json({ message: 'Zamówienie utworzone' }, { status: 201 });
+    return NextResponse.json(
+      {
+        message: 'Zamówienie zostało złożone, a stan magazynowy zaktualizowany.',
+        catUrl: getHttpCatUrl(201),
+      },
+      { status: 201 }
+    );
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Błąd zamówienia';
-    if (msg.includes('Brak wystarczajacego stanu magazynowego')) {
-      return NextResponse.json({ error: msg }, { status: 409 });
+    const message = err instanceof Error ? err.message : 'Błąd podczas przetwarzania zamówienia';
+
+    if (message.includes('Brak wystarczajacego stanu magazynowego')) {
+      return NextResponse.json(
+        {
+          error: message,
+          catUrl: getHttpCatUrl(409),
+        },
+        { status: 409 }
+      );
     }
-    return NextResponse.json({ error: msg }, { status: 500 });
+
+    return NextResponse.json(
+      {
+        error: message,
+        catUrl: getHttpCatUrl(500),
+      },
+      { status: 500 }
+    );
   }
 }
