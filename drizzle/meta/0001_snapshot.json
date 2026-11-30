@@ -1,0 +1,785 @@
+{
+  "id": "b89af93b-d50b-4a33-a7ec-c9b63f5ad70f",
+  "prevId": "d95bb281-bd03-4cc1-892d-10a61c5ac5cf",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.gatunki_botaniczne": {
+      "name": "gatunki_botaniczne",
+      "schema": "",
+      "columns": {
+        "gatunek_id": {
+          "name": "gatunek_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nazwa_lacinska": {
+          "name": "nazwa_lacinska",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stanowisko": {
+          "name": "stanowisko",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "wilgotnosc": {
+          "name": "wilgotnosc",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "trudnosc": {
+          "name": "trudnosc",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "podlewanie": {
+          "name": "podlewanie",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bezpieczna_dla_zwierzat": {
+          "name": "bezpieczna_dla_zwierzat",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "gatunki_botaniczne_nazwa_lacinska_unique": {
+          "name": "gatunki_botaniczne_nazwa_lacinska_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "nazwa_lacinska"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kategorie": {
+      "name": "kategorie",
+      "schema": "",
+      "columns": {
+        "kategoria_id": {
+          "name": "kategoria_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nazwa": {
+          "name": "nazwa",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "opis": {
+          "name": "opis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "kategorie_nazwa_unique": {
+          "name": "kategorie_nazwa_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "nazwa"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.klienci": {
+      "name": "klienci",
+      "schema": "",
+      "columns": {
+        "klient_id": {
+          "name": "klient_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "imie": {
+          "name": "imie",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nazwisko": {
+          "name": "nazwisko",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "telefon": {
+          "name": "telefon",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "adres_dostawy": {
+          "name": "adres_dostawy",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "haslo_hash": {
+          "name": "haslo_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "klienci_email_unique": {
+          "name": "klienci_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.pozycje_zamowienia": {
+      "name": "pozycje_zamowienia",
+      "schema": "",
+      "columns": {
+        "pozycja_id": {
+          "name": "pozycja_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "zamowienie_id": {
+          "name": "zamowienie_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "produkt_id": {
+          "name": "produkt_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ilosc": {
+          "name": "ilosc",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cena_zakupu": {
+          "name": "cena_zakupu",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pozycje_zamowienia_zamowienie_id_zamowienia_zamowienie_id_fk": {
+          "name": "pozycje_zamowienia_zamowienie_id_zamowienia_zamowienie_id_fk",
+          "tableFrom": "pozycje_zamowienia",
+          "tableTo": "zamowienia",
+          "columnsFrom": [
+            "zamowienie_id"
+          ],
+          "columnsTo": [
+            "zamowienie_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "pozycje_zamowienia_produkt_id_produkty_produkt_id_fk": {
+          "name": "pozycje_zamowienia_produkt_id_produkty_produkt_id_fk",
+          "tableFrom": "pozycje_zamowienia",
+          "tableTo": "produkty",
+          "columnsFrom": [
+            "produkt_id"
+          ],
+          "columnsTo": [
+            "produkt_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.pracownicy": {
+      "name": "pracownicy",
+      "schema": "",
+      "columns": {
+        "pracownik_id": {
+          "name": "pracownik_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "imie": {
+          "name": "imie",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nazwisko": {
+          "name": "nazwisko",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email_sluzbowy": {
+          "name": "email_sluzbowy",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rola": {
+          "name": "rola",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "haslo_hash": {
+          "name": "haslo_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "pracownicy_email_sluzbowy_unique": {
+          "name": "pracownicy_email_sluzbowy_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email_sluzbowy"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.produkty": {
+      "name": "produkty",
+      "schema": "",
+      "columns": {
+        "produkt_id": {
+          "name": "produkt_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "kategoria_id": {
+          "name": "kategoria_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "gatunek_id": {
+          "name": "gatunek_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nazwa": {
+          "name": "nazwa",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cena_brutto": {
+          "name": "cena_brutto",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stan_magazynowy": {
+          "name": "stan_magazynowy",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "srednica_doniczki_cm": {
+          "name": "srednica_doniczki_cm",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "produkty_kategoria_id_kategorie_kategoria_id_fk": {
+          "name": "produkty_kategoria_id_kategorie_kategoria_id_fk",
+          "tableFrom": "produkty",
+          "tableTo": "kategorie",
+          "columnsFrom": [
+            "kategoria_id"
+          ],
+          "columnsTo": [
+            "kategoria_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "produkty_gatunek_id_gatunki_botaniczne_gatunek_id_fk": {
+          "name": "produkty_gatunek_id_gatunki_botaniczne_gatunek_id_fk",
+          "tableFrom": "produkty",
+          "tableTo": "gatunki_botaniczne",
+          "columnsFrom": [
+            "gatunek_id"
+          ],
+          "columnsTo": [
+            "gatunek_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "produkty_gatunek_id_unique": {
+          "name": "produkty_gatunek_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "gatunek_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.recenzje": {
+      "name": "recenzje",
+      "schema": "",
+      "columns": {
+        "recenzja_id": {
+          "name": "recenzja_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "produkt_id": {
+          "name": "produkt_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "klient_id": {
+          "name": "klient_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ocena": {
+          "name": "ocena",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "komentarz": {
+          "name": "komentarz",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "recenzje_produkt_id_produkty_produkt_id_fk": {
+          "name": "recenzje_produkt_id_produkty_produkt_id_fk",
+          "tableFrom": "recenzje",
+          "tableTo": "produkty",
+          "columnsFrom": [
+            "produkt_id"
+          ],
+          "columnsTo": [
+            "produkt_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "recenzje_klient_id_klienci_klient_id_fk": {
+          "name": "recenzje_klient_id_klienci_klient_id_fk",
+          "tableFrom": "recenzje",
+          "tableTo": "klienci",
+          "columnsFrom": [
+            "klient_id"
+          ],
+          "columnsTo": [
+            "klient_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_recenzja_klient_produkt": {
+          "name": "uq_recenzja_klient_produkt",
+          "nullsNotDistinct": false,
+          "columns": [
+            "produkt_id",
+            "klient_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.rekomendacje_produktow": {
+      "name": "rekomendacje_produktow",
+      "schema": "",
+      "columns": {
+        "produkt_glowny_id": {
+          "name": "produkt_glowny_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "akcesorium_id": {
+          "name": "akcesorium_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "typ_rekomendacji": {
+          "name": "typ_rekomendacji",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "rekomendacje_produktow_produkt_glowny_id_produkty_produkt_id_fk": {
+          "name": "rekomendacje_produktow_produkt_glowny_id_produkty_produkt_id_fk",
+          "tableFrom": "rekomendacje_produktow",
+          "tableTo": "produkty",
+          "columnsFrom": [
+            "produkt_glowny_id"
+          ],
+          "columnsTo": [
+            "produkt_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "rekomendacje_produktow_akcesorium_id_produkty_produkt_id_fk": {
+          "name": "rekomendacje_produktow_akcesorium_id_produkty_produkt_id_fk",
+          "tableFrom": "rekomendacje_produktow",
+          "tableTo": "produkty",
+          "columnsFrom": [
+            "akcesorium_id"
+          ],
+          "columnsTo": [
+            "produkt_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "rekomendacje_produktow_produkt_glowny_id_akcesorium_id_pk": {
+          "name": "rekomendacje_produktow_produkt_glowny_id_akcesorium_id_pk",
+          "columns": [
+            "produkt_glowny_id",
+            "akcesorium_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.zamowienia": {
+      "name": "zamowienia",
+      "schema": "",
+      "columns": {
+        "zamowienie_id": {
+          "name": "zamowienie_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "klient_id": {
+          "name": "klient_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pracownik_id": {
+          "name": "pracownik_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "varchar(25)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "metoda_dostawy": {
+          "name": "metoda_dostawy",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "wartosc_calkowita": {
+          "name": "wartosc_calkowita",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "zamowienia_klient_id_klienci_klient_id_fk": {
+          "name": "zamowienia_klient_id_klienci_klient_id_fk",
+          "tableFrom": "zamowienia",
+          "tableTo": "klienci",
+          "columnsFrom": [
+            "klient_id"
+          ],
+          "columnsTo": [
+            "klient_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "zamowienia_pracownik_id_pracownicy_pracownik_id_fk": {
+          "name": "zamowienia_pracownik_id_pracownicy_pracownik_id_fk",
+          "tableFrom": "zamowienia",
+          "tableTo": "pracownicy",
+          "columnsFrom": [
+            "pracownik_id"
+          ],
+          "columnsTo": [
+            "pracownik_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

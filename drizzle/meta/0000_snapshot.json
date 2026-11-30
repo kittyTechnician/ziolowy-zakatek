@@ -1,0 +1,276 @@
+{
+  "id": "d95bb281-bd03-4cc1-892d-10a61c5ac5cf",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.gatunki_botaniczne": {
+      "name": "gatunki_botaniczne",
+      "schema": "",
+      "columns": {
+        "gatunek_id": {
+          "name": "gatunek_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nazwa_lacinska": {
+          "name": "nazwa_lacinska",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stanowisko": {
+          "name": "stanowisko",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "wilgotnosc": {
+          "name": "wilgotnosc",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "trudnosc": {
+          "name": "trudnosc",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "podlewanie": {
+          "name": "podlewanie",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bezpieczna_dla_zwierzat": {
+          "name": "bezpieczna_dla_zwierzat",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "gatunki_botaniczne_nazwa_lacinska_unique": {
+          "name": "gatunki_botaniczne_nazwa_lacinska_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "nazwa_lacinska"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kategorie": {
+      "name": "kategorie",
+      "schema": "",
+      "columns": {
+        "kategoria_id": {
+          "name": "kategoria_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nazwa": {
+          "name": "nazwa",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "opis": {
+          "name": "opis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "kategorie_nazwa_unique": {
+          "name": "kategorie_nazwa_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "nazwa"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.produkty": {
+      "name": "produkty",
+      "schema": "",
+      "columns": {
+        "produkt_id": {
+          "name": "produkt_id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "kategoria_id": {
+          "name": "kategoria_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "gatunek_id": {
+          "name": "gatunek_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nazwa": {
+          "name": "nazwa",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cena_brutto": {
+          "name": "cena_brutto",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stan_magazynowy": {
+          "name": "stan_magazynowy",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "srednica_doniczki_cm": {
+          "name": "srednica_doniczki_cm",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "produkty_kategoria_id_kategorie_kategoria_id_fk": {
+          "name": "produkty_kategoria_id_kategorie_kategoria_id_fk",
+          "tableFrom": "produkty",
+          "tableTo": "kategorie",
+          "columnsFrom": [
+            "kategoria_id"
+          ],
+          "columnsTo": [
+            "kategoria_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "produkty_gatunek_id_gatunki_botaniczne_gatunek_id_fk": {
+          "name": "produkty_gatunek_id_gatunki_botaniczne_gatunek_id_fk",
+          "tableFrom": "produkty",
+          "tableTo": "gatunki_botaniczne",
+          "columnsFrom": [
+            "gatunek_id"
+          ],
+          "columnsTo": [
+            "gatunek_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "produkty_gatunek_id_unique": {
+          "name": "produkty_gatunek_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "gatunek_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
