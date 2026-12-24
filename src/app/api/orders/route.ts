@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     const ilosci = items.map((i) => i.ilosc);
 
     await db.execute(
-      sql`CALL sp_zloz_zamowienie(${klientId}, ${metodaDostawy}, ${produktIds}::int[], ${ilosci}::int[])`
+      sql`CALL sp_zloz_zamowienie(${klientId}, ${metodaDostawy}, ARRAY[${sql.join(produktIds, sql`, `)}]::int[], ARRAY[${sql.join(ilosci, sql`, `)}]::int[])`
     );
 
     return NextResponse.json(
@@ -48,13 +48,16 @@ export async function POST(req: NextRequest) {
       },
       { status: 201 }
     );
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Błąd podczas przetwarzania zamówienia';
+} catch (err: unknown) {
+    const errorObj = err as { message?: string; cause?: { message?: string } };
+    const fullMessage = [errorObj?.message, errorObj?.cause?.message]
+      .filter(Boolean)
+      .join(' | ');
 
-    if (message.includes('Brak wystarczajacego stanu magazynowego')) {
+    if (fullMessage.includes('Brak wystarczajacego stanu magazynowego')) {
       return NextResponse.json(
         {
-          error: message,
+          error: errorObj?.cause?.message ?? errorObj?.message ?? 'Brak stanu magazynowego',
           catUrl: getHttpCatUrl(409),
         },
         { status: 409 }
@@ -63,7 +66,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(
       {
-        error: message,
+        error: fullMessage || 'Błąd podczas przetwarzania zamówienia',
         catUrl: getHttpCatUrl(500),
       },
       { status: 500 }
